@@ -1,11 +1,12 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, TargetPlatform, kIsWeb;
+    show defaultTargetPlatform, kDebugMode, TargetPlatform, kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pond_monitoring_app/core/app_sizes.dart';
 import 'package:pond_monitoring_app/screen/logging_screen.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'dart:math' as math;
@@ -36,8 +37,22 @@ void main() async {
     });
   }
 
-  // Initialize Firebase
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  }
+
+  // Configure Firestore before any reads (login screen). Debug: skip disk cache
+  // to avoid rare bad states; release keeps default persistence.
+  try {
+    if (kDebugMode) {
+      FirebaseFirestore.instance.settings = const Settings(
+        persistenceEnabled: false,
+      );
+    }
+  } catch (_) {}
+  await FirebaseFirestore.instance.enableNetwork();
 
   runApp(DevicePreview(enabled: false, builder: (context) => const MyApp()));
 }

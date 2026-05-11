@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyDV0bkY9kZX3u1Fwrc_4waRRZFIWkE1TXQ</string>
+	<key>GCM_SENDER_ID</key>
+	<string>1050350958876</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.imeshAyya</string>
+	<key>PROJECT_ID</key>
+	<string>pond-monitoring-b3cec</string>
+	<key>STORAGE_BUCKET</key>
+	<string>pond-monitoring-b3cec.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:1050350958876:ios:3d1f878f8cc7b2f57122d9</string>
+</dict>
+</plist>

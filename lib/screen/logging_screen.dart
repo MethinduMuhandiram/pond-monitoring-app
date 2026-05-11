@@ -57,10 +57,9 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-      DocumentSnapshot deviceDoc = await FirebaseFirestore.instance
-          .collection('Devices')
-          .doc(_deviceIdController.text.trim())
-          .get();
+      final deviceDoc = await _getDeviceDocumentWithRetry(
+        _deviceIdController.text.trim(),
+      );
 
       log("Device Document: ${deviceDoc.data()}");
 
@@ -119,10 +118,52 @@ class _LoginScreenState extends State<LoginScreen> {
       );
     } catch (e) {
       setState(() {
-        _errorMessage = 'Connection error: ${e.toString()}';
+        _errorMessage = _connectionErrorMessage(e);
         _isLoading = false;
       });
     }
+  }
+
+  Future<DocumentSnapshot<Map<String, dynamic>>> _getDeviceDocumentWithRetry(
+    String deviceId,
+  ) async {
+    const maxAttempts = 4;
+    for (var attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        return await FirebaseFirestore.instance
+            .collection('Devices')
+            .doc(deviceId)
+            .get(const GetOptions(source: Source.server));
+      } on FirebaseException catch (e) {
+        if (e.code == 'unavailable' && attempt < maxAttempts - 1) {
+          await Future<void>.delayed(
+            Duration(milliseconds: 500 * (1 << attempt)),
+          );
+          continue;
+        }
+        rethrow;
+      }
+    }
+    throw StateError('_getDeviceDocumentWithRetry: unreachable');
+  }
+
+  String _connectionErrorMessage(Object e) {
+    final text = e.toString();
+    if (text.contains('permission-denied')) {
+      return 'Firestore blocked this read (security rules). In Firebase '
+          'Console → Firestore Database → Rules, allow read access to the '
+          'Devices collection for your login flow, then Publish. '
+          'Technical: $text';
+    }
+    if (text.contains('cloud_firestore/unavailable') ||
+        text.contains('unavailable')) {
+      return 'Cannot reach Firestore. On the host machine, open Google Cloud '
+          'Console → APIs & Services and ensure "Cloud Firestore API" is '
+          'enabled for project pond-monitoring-b3cec. In Firebase Console, '
+          'confirm Firestore Database exists. Then wipe app storage or '
+          'reinstall, and retry. Technical: $text';
+    }
+    return 'Connection error: $text';
   }
 
   @override

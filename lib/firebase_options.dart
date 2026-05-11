@@ -50,11 +50,12 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDL0TNSNW5AnDJdF7GBxrkRdQA4U9wN2io',
-    appId: '1:236306758881:android:c0204fa86fa147666ecba0',
-    messagingSenderId: '236306758881',
-    projectId: 'pond-monitoring-project',
-    storageBucket: 'pond-monitoring-project.firebasestorage.app',
+    apiKey: 'AIzaSyD78ylu1kF0cbFa-45us0ISjqWmbzvj7bs',
+    appId: '1:1050350958876:android:f239e47f7eeb4d1c7122d9',
+    messagingSenderId: '1050350958876',
+    projectId: 'pond-monitoring-b3cec',
+    storageBucket: 'pond-monitoring-b3cec.firebasestorage.app',
+
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
@@ -66,3 +67,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'pond-monitoring-project.firebasestorage.app',
   );
 }
+
+

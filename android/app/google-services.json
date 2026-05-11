@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1050350958876",
+    "project_id": "pond-monitoring-b3cec",
+    "storage_bucket": "pond-monitoring-b3cec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1050350958876:android:f239e47f7eeb4d1c7122d9",
+        "android_client_info": {
+          "package_name": "com.example.imesh_ayya"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD78ylu1kF0cbFa-45us0ISjqWmbzvj7bs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1050350958876:android:fa8ac3875c6cea347122d9",
+        "android_client_info": {
+          "package_name": "sunterra.pond_moitoring"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD78ylu1kF0cbFa-45us0ISjqWmbzvj7bs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
